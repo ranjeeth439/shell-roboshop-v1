@@ -15,7 +15,7 @@ instance_id=$(aws ec2 run-instances \
     --instance-type $instance_type \
     --security-groups "roboshop-common" "roboshop-$instance" \
     --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-$instance}]" \
-    --query 'instances[0].instanceId' \
+    --query 'Instances[0].Instance_id' \
     --output text
 )
 echo "$instance ID :$instance_id"
