@@ -5,7 +5,7 @@ instance_type = "t3.micro"
 domain_name = "rango.boats"
 hosted_zone_id = "Z06131691HUDX6NAMI78J"
 
+for instance in $@
 do
- for instance in $@
-echo "Creating instance : $instance"
+ echo "Creating instance : $instance"
 done
