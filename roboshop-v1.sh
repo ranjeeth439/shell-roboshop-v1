@@ -59,7 +59,7 @@ do
          }'
 
 
-
+        echo "updated r53 record for $instance"
     fi
-    echo "updated r53 record for $instance"
+    
 done
