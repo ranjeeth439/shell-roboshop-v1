@@ -19,7 +19,7 @@ do
            --output text
     )
 
-    echo "$instance ID: $instance_id"
+    echo "$instance Instance ID: $instance_id"
 
     if [ $instance != "frontend"]; then
        IP=$(aws ec2 describe-instances \
@@ -36,8 +36,11 @@ do
            --output text
        )
          r53_record="$domain_name"
-       echo "Creating DNS record for $instance"
 
+    fi
+       
+
+       
        aws route53 change-resource-record-sets \
          --hosted-zone-id $hosted_zone_id \
          --change-batch '{
@@ -60,6 +63,6 @@ do
 
 
         echo "updated r53 record for $instance"
-    fi
-    
+  
+  
 done
